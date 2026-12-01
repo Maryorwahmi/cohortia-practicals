@@ -37,6 +37,8 @@ export interface PracticalTestExperienceProps {
   practical?: LearningBoardPractical | null;
   courseId?: string;
   courseTitle?: string;
+  selectedManifestId?: string;
+  previewOnly?: boolean;
   onComplete?: () => void | Promise<void>;
   onMentorContextReady?: (provider: (() => ChatLearningContext) | null) => void;
 }
@@ -401,16 +403,28 @@ function manifestFromPractical(practical: LearningBoardPractical, courseTitle?: 
   };
 }
 
-export default function App({ practical, courseId, courseTitle, onComplete, onMentorContextReady }: PracticalTestExperienceProps) {
+export default function App({
+  practical,
+  courseId,
+  courseTitle,
+  selectedManifestId,
+  previewOnly = false,
+  onComplete,
+  onMentorContextReady,
+}: PracticalTestExperienceProps) {
   const narratorCourseId = courseId || practical?.courseId;
   const narrationQueueRef = useRef(new SpeechNarrationQueue());
   const generatedManifest = useMemo(() => practical ? manifestFromPractical(practical, courseTitle) : null, [practical, courseTitle]);
   const manifests = useMemo(() => generatedManifest ? [generatedManifest] : PRACTICAL_MANIFESTS, [generatedManifest]);
-  const [activeManifestId, setActiveManifestId] = useState<string>(generatedManifest?.id || INITIAL_MANIFEST.id);
+  const [activeManifestId, setActiveManifestId] = useState<string>(generatedManifest?.id || selectedManifestId || INITIAL_MANIFEST.id);
   const activeManifest = manifests.find((m) => m.id === activeManifestId) || manifests[0];
   useEffect(() => {
-    if (generatedManifest) setActiveManifestId(generatedManifest.id);
-  }, [generatedManifest]);
+    if (generatedManifest) {
+      setActiveManifestId(generatedManifest.id);
+    } else if (selectedManifestId) {
+      setActiveManifestId(selectedManifestId);
+    }
+  }, [generatedManifest, selectedManifestId]);
   const openingNarration = activeManifest.classroom.openingNarration || [
     'Hello everyone, and it’s lovely to have you back.',
     `We’ve been exploring ${activeManifest.classroom.subtitle || activeManifest.classroom.mainTitle}.`,
@@ -624,7 +638,7 @@ export default function App({ practical, courseId, courseTitle, onComplete, onMe
   }, [generatedManifest?.id]);
 
   useEffect(() => {
-    if (!practical?.id) return;
+    if (previewOnly || !practical?.id) return;
     let cancelled = false;
     learningBoardsApi.getPracticalProgress(practical.id).then(({ attempts, taskProgress }) => {
       if (cancelled) return;
@@ -641,7 +655,7 @@ export default function App({ practical, courseId, courseTitle, onComplete, onMe
       setCompletedTaskIds((current) => Array.from(new Set([...current, ...restoredCompletedTaskIds])));
     }).catch(() => { /* the local draft remains usable when offline */ });
     return () => { cancelled = true; };
-  }, [practical?.id]);
+  }, [practical?.id, previewOnly]);
 
   useEffect(() => {
     if (selectedCategory !== 'all' && activeManifest.categoryType !== selectedCategory) {
@@ -876,7 +890,7 @@ export default function App({ practical, courseId, courseTitle, onComplete, onMe
       } catch {
         // ignore
       }
-      if (practical?.id) {
+      if (practical?.id && !previewOnly) {
         if (draftSaveTimer.current) clearTimeout(draftSaveTimer.current);
         draftSaveTimer.current = setTimeout(() => {
           void learningBoardsApi.recordPracticalAttempt(practical.id!, updated, 'in_progress', 'Draft saved from Practical Test.').catch(() => {});
@@ -898,7 +912,7 @@ export default function App({ practical, courseId, courseTitle, onComplete, onMe
     // Published practicals are graded from their generated checks on the
     // server. The legacy command-string milestones below are retained only
     // for the bundled demo manifests and must never affect a real attempt.
-    if (practical?.id) return;
+    if (practical?.id && !previewOnly) return;
 
     if (command.includes('clang') || command.includes('gcc')) {
       if (!completedTaskIds.includes('task-c-compile')) {
@@ -1078,7 +1092,7 @@ export default function App({ practical, courseId, courseTitle, onComplete, onMe
 
   const handleSimulationCompleted = (passed: boolean) => {
     setSimulationPassed(passed);
-    if (practical?.id) {
+    if (practical?.id && !previewOnly) {
       if (passed && activeManifest.categoryType !== 'cloud_console') {
         setFeedbackMessage('All generated answers passed server verification.');
         void onComplete?.();
@@ -1099,6 +1113,10 @@ export default function App({ practical, courseId, courseTitle, onComplete, onMe
   };
 
   const handleBinaryAnswerGrade = async (taskId: string, answer: string): Promise<boolean | null> => {
+    if (previewOnly) {
+      setFeedbackMessage('Answer grading requires the Cohortia backend and is disabled in standalone preview.');
+      return null;
+    }
     if (!practical?.id) return null;
     try {
       const result = await learningBoardsApi.gradePracticalAnswer(
@@ -1121,6 +1139,10 @@ export default function App({ practical, courseId, courseTitle, onComplete, onMe
 
   // Automated Domain-Specific Evaluation for CS50 Syllabus Activities
   const handleCheckTasks = async () => {
+    if (previewOnly) {
+      setFeedbackMessage('Grading and completion require the Cohortia backend and are disabled in standalone preview.');
+      return;
+    }
     if (practical?.id) {
       if (isVerifyingPractical) return;
       if (activeManifest.categoryType === 'cloud_console') {

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "react-frontend",
+    "title": "Front-End Web Development with React",
+    "subjectArea": "Web development",
+    "experienceType": "terminal_coding_lab",
+    "syllabusPath": "docs/computer-science/intermediate/web-development/front-end-web-development-with-react.md",
+    "defaultChapter": "1.1"
+  },
+  {
+    "id": "python-pcap",
+    "title": "PCAP Certified Associate in Python Programming",
+    "subjectArea": "Python programming",
+    "experienceType": "terminal_coding_lab",
+    "syllabusPath": "docs/computer-science/intermediate/programming-software-development-fundamentals/pcap-certified-associate-in-python-programming.md",
+    "defaultChapter": "1.1"
+  },
+  {
+    "id": "postgresql-professional",
+    "title": "PostgreSQL 12 Professional Certification",
+    "subjectArea": "Database systems",
+    "experienceType": "terminal_coding_lab",
+    "syllabusPath": "docs/computer-science/intermediate/databases/postgresql-12-professional-certification.md",
+    "defaultChapter": "1.1"
+  },
+  {
+    "id": "tensorflow-developer",
+    "title": "TensorFlow Developer Certificate",
+    "subjectArea": "AI and machine learning",
+    "experienceType": "research_evidence_lab",
+    "syllabusPath": "docs/computer-science/intermediate/data-science-machine-learning-ai/tensorflow-developer-certificate.md",
+    "defaultChapter": "1.1"
+  },
+  {
+    "id": "agile-development",
+    "title": "Agile Development Specialization",
+    "subjectArea": "Agile project management",
+    "experienceType": "scenario_simulator",
+    "syllabusPath": "docs/computer-science/beginner/programming-software-development-fundamentals/agile-development-specialization.md",
+    "defaultChapter": "1.1"
+  },
+  {
+    "id": "aws-solutions-architect",
+    "title": "AWS Certified Solutions Architect Associate",
+    "subjectArea": "Cloud computing",
+    "experienceType": "cloud_console_lab",
+    "syllabusPath": "docs/computer-science/intermediate/cloud-computing-devops/aws-certified-solutions-architect-associate.md",
+    "defaultChapter": "1.1"
+  },
+  {
+    "id": "android-kotlin",
+    "title": "Developing Android Apps with Kotlin",
+    "subjectArea": "Mobile development",
+    "experienceType": "terminal_coding_lab",
+    "syllabusPath": "docs/computer-science/intermediate/mobile-app-development/developing-android-apps-with-kotlin.md",
+    "defaultChapter": "1.1"
+  },
+  {
+    "id": "unreal-engine-cpp",
+    "title": "Unreal Engine 5 C++ Developer Course",
+    "subjectArea": "Game development",
+    "experienceType": "terminal_coding_lab",
+    "syllabusPath": "docs/computer-science/intermediate/game-development/unreal-engine-5-c-developer-course.md",
+    "defaultChapter": "1.1"
+  },
+  {
+    "id": "cisco-ccnp-enterprise",
+    "title": "Cisco Certified Network Professional Enterprise",
+    "subjectArea": "Computer networking",
+    "experienceType": "scenario_simulator",
+    "syllabusPath": "docs/computer-science/intermediate/computer-networks/cisco-certified-network-professional-ccnp-enterprise.md",
+    "defaultChapter": "1.1"
+  },
+  {
+    "id": "red-hat-rhce",
+    "title": "Red Hat Certified Engineer",
+    "subjectArea": "Linux systems administration",
+    "experienceType": "terminal_coding_lab",
+    "syllabusPath": "docs/computer-science/intermediate/operating-systems-system-administration/red-hat-certified-engineer-rhce.md",
+    "defaultChapter": "1.1"
+  }
+]

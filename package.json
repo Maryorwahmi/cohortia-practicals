@@ -1,0 +1,19 @@
+{
+  "name": "cohortia-practicals",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "workspaces": [
+    "app/frontend"
+  ],
+  "scripts": {
+    "dev": "npm --prefix app/frontend run dev",
+    "build": "npm --prefix app/frontend run build",
+    "typecheck": "npm --prefix app/frontend run typecheck",
+    "test:practical-generators": "node --test app/scripts/generate-selected-practical.test.js app/scripts/generate-learning-board-practical.test.js app/scripts/generate-learning-board-practical-chapter.test.js app/scripts/generate-learning-board-practical-chapter.test.mjs app/scripts/generate-learning-board-practical-course.test.js app/scripts/generate-learning-board-practical-narration.test.mjs",
+    "practical:generate": "node app/scripts/generate-selected-practical.js"
+  },
+  "dependencies": {
+    "jsonrepair": "^3.15.0"
+  }
+}
