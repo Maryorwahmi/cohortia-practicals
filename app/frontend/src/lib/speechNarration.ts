@@ -3,7 +3,7 @@ interface SpeechOptions {
   rate?: number;
   pitch?: number;
   onComplete?: () => void;
-  onError?: (error: SpeechSynthesisErrorEvent) => void;
+  onError?: (error?: SpeechSynthesisErrorEvent) => void;
 }
 
 export class SpeechNarrationQueue {

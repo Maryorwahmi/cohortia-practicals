@@ -399,7 +399,7 @@ function manifestFromPractical(practical: LearningBoardPractical, courseTitle?: 
     },
     missionStory: { roleTitle: 'Learner', scenarioOverview: learnerText(practical.summary || ''), deliverables: (practical.objectives || []).map(learnerText), xpReward: 0 },
     files, walkthroughSteps: safeWalkthroughSteps, tasks, workspace,
-    activityKind: practical.activityKind,
+    activityKind: practical.activityKind || undefined,
   };
 }
 

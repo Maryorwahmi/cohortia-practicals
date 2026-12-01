@@ -62,7 +62,14 @@ function parseCourseSources(value: unknown): PracticalCourseSource[] {
     ) {
       throw new Error(`Practical course catalog entry ${index + 1} is invalid.`);
     }
-    return item as PracticalCourseSource;
+    return {
+      id: item.id,
+      title: item.title,
+      subjectArea: item.subjectArea,
+      experienceType: item.experienceType,
+      syllabusPath: item.syllabusPath,
+      defaultChapter: item.defaultChapter,
+    };
   });
 }
 
@@ -82,7 +89,14 @@ function parseGeneratedIndex(value: unknown): GeneratedPracticalIndex {
     ) {
       throw new Error(`Generated practical index entry ${index + 1} is invalid.`);
     }
-    return item as GeneratedPracticalEntry;
+    return {
+      courseId: item.courseId,
+      courseTitle: item.courseTitle,
+      module: item.module,
+      chapter: item.chapter,
+      title: item.title,
+      path: item.path,
+    };
   });
   return { practicals };
 }
@@ -173,12 +187,14 @@ export default function StandalonePracticalApp() {
   const selectedGenerated = generatedPracticals.find(
     (entry) => generatedSelectionId(entry) === selectedPractical,
   );
+  const generatedPracticalPath = selectedGenerated?.path;
+  const generatedToLoad = selectedGenerated;
   const selectedBundled = selectedPractical.startsWith('bundled:')
     ? bundledPracticals.find((manifest) => `bundled:${manifest.id}` === selectedPractical)
     : undefined;
 
   useEffect(() => {
-    if (!selectedGenerated) {
+    if (!generatedPracticalPath) {
       setLoadedPractical(null);
       setPracticalError(null);
       setLoadingPractical(false);
@@ -189,7 +205,7 @@ export default function StandalonePracticalApp() {
       setLoadingPractical(true);
       setPracticalError(null);
       try {
-        const response = await fetch(selectedGenerated.path, { cache: 'no-store' });
+        const response = await fetch(generatedPracticalPath, { cache: 'no-store' });
         if (!response.ok) {
           throw new Error(`Could not load the practical JSON (${response.status}).`);
         }
@@ -212,7 +228,7 @@ export default function StandalonePracticalApp() {
     return () => {
       cancelled = true;
     };
-  }, [selectedGenerated]);
+  }, [generatedPracticalPath]);
 
   const chapterIsValid = /^\d+\.\d+$/.test(chapter);
   const generationCommand = selectedCourse && chapterIsValid
