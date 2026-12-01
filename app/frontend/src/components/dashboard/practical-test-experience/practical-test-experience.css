@@ -1,0 +1,94 @@
+.practical-test-experience-root {
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: normal;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.practical-test-experience-root pre,
+.practical-test-experience-root code,
+.practical-test-experience-root .font-mono {
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@media (max-width: 768px) {
+  .practical-test-experience-root {
+    font-size: 15px;
+  }
+}
+
+.practical-test-experience-root .active-line-highlight {
+  background: linear-gradient(90deg, rgba(219, 234, 254, 0.95), rgba(239, 246, 255, 0.75)) !important;
+  border-left: 3.5px solid #f59e0b !important;
+  color: #0f172a !important;
+  font-weight: 700 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  border-radius: 0.25rem;
+}
+
+.practical-test-experience-root .no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.practical-test-experience-root .no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes practicalTestPulseGlow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.practical-test-experience-root .animate-pulse-glow {
+  animation: practicalTestPulseGlow 2.5s ease-in-out infinite;
+}
+
+/* Prototype Teach Mode is intentionally isolated from practical-mode typography. */
+.prototype-teach-mode {
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: normal;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The dashboard shell applies zoom: 0.8. Restore the prototype's 100% scale only here. */
+@media (min-width: 768px) {
+  .prototype-teach-mode {
+    zoom: 1.25;
+  }
+}
+
+.prototype-teach-mode pre,
+.prototype-teach-mode code,
+.prototype-teach-mode .font-mono {
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.prototype-teach-mode .active-line-highlight {
+  background: linear-gradient(90deg, rgba(219, 234, 254, 0.95) 0%, rgba(239, 246, 255, 0.75) 100%) !important;
+  border-left: 3.5px solid #f59e0b !important;
+  color: #0f172a !important;
+  font-weight: 700 !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+  border-radius: 0.25rem;
+}
+
+.prototype-teach-mode .no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.prototype-teach-mode .no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

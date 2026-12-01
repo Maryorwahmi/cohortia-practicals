@@ -1,0 +1,697 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cohortia.local/schemas/learning-board-practical-v1.json",
+  "title": "Cohortia Learning Board Practical v1",
+  "description": "Normalized practical contract shared by generation, persistence, API responses, and the learning-board workbench.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "practicalId",
+    "source",
+    "category",
+    "title",
+    "teachViewOpening",
+    "labType",
+    "environment",
+    "files",
+    "tasks",
+    "checks",
+    "safety",
+    "cleanup",
+    "completionRules",
+    "generator"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "practicalId": {
+      "type": "string",
+      "pattern": "^practical-[a-z0-9][a-z0-9-]*$"
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Cloud Console Lab",
+        "Scenario & Design Exercise",
+        "Terminal Coding Lab",
+        "Research & Analysis"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string"
+    },
+    "level": {
+      "type": "string",
+      "enum": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ]
+    },
+    "labType": {
+      "type": "string",
+      "enum": [
+        "code",
+        "shell",
+        "database",
+        "cloud",
+        "network",
+        "security",
+        "data",
+        "simulation"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "code_lab",
+        "terminal_lab",
+        "database_lab",
+        "simulation_lab",
+        "non_code_activity"
+      ]
+    },
+    "language": {
+      "type": "string"
+    },
+    "runtime": {
+      "type": "string"
+    },
+    "sourceActivity": {
+      "type": "string"
+    },
+    "objectives": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "learningObjectives": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "prerequisites": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "instructions": {
+      "type": "string"
+    },
+    "teachViewOpening": {
+      "$ref": "#/$defs/teachViewOpening"
+    },
+    "narratorGuide": {
+      "type": "string"
+    },
+    "teachingPlaylist": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/teachingPlaylistStep"
+      }
+    },
+    "codeWalkthrough": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/codeWalkthroughStep"
+      }
+    },
+    "completionRule": {
+      "type": "string",
+      "enum": [
+        "all_tests_pass",
+        "any_test_pass",
+        "learner_submission"
+      ]
+    },
+    "environment": {
+      "$ref": "#/$defs/environment"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/task"
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/check"
+      }
+    },
+    "hints": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/hint"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "safety": {
+      "$ref": "#/$defs/safety"
+    },
+    "cleanup": {
+      "$ref": "#/$defs/cleanup"
+    },
+    "completionRules": {
+      "$ref": "#/$defs/completionRules"
+    },
+    "generator": {
+      "$ref": "#/$defs/generator"
+    },
+    "metadata": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "teachViewOpening": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subtitle", "inThisPractical", "comingUp", "whyItMatters", "quickOrientation", "keyConcepts", "conceptMap", "gettingReady"],
+      "properties": {
+        "subtitle": { "type": "string", "minLength": 20 },
+        "inThisPractical": { "type": "string", "minLength": 20 },
+        "comingUp": { "type": "string", "minLength": 20 },
+        "whyItMatters": { "type": "string", "minLength": 20 },
+        "quickOrientation": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "type": "string", "minLength": 10 }
+        },
+        "keyConcepts": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "description"],
+            "properties": {
+              "title": { "type": "string", "minLength": 1 },
+              "description": { "type": "string", "minLength": 15 }
+            }
+          }
+        },
+        "conceptMap": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["title", "subtitle", "nodes"],
+          "properties": {
+            "title": { "type": "string", "minLength": 1 },
+            "subtitle": { "type": "string", "minLength": 10 },
+            "nodes": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["label", "value"],
+                "properties": {
+                  "label": { "type": "string", "minLength": 1 },
+                  "value": { "type": "string", "minLength": 1 }
+                }
+              }
+            }
+          }
+        },
+        "gettingReady": { "type": "string", "minLength": 20 }
+      }
+    },
+    "stringArray": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "codeWalkthroughStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stepNumber", "speakerText", "codeLine", "file", "durationSeconds"],
+      "properties": {
+        "stepNumber": { "type": "integer", "minimum": 1 },
+        "speakerText": { "type": "string", "minLength": 40 },
+        "codeLine": { "type": "string", "minLength": 1 },
+        "file": { "type": "string", "minLength": 1 },
+        "explanation": { "type": "string" },
+        "durationSeconds": { "type": "number", "minimum": 3, "maximum": 90 }
+      }
+    },
+    "teachingPlaylistStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "narratorScript", "learningGoal", "codeSteps"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "durationSeconds": { "type": "integer", "minimum": 3, "maximum": 240 },
+        "learningGoal": { "type": "string", "minLength": 1 },
+        "narratorScript": { "type": "string", "minLength": 40 },
+        "workedExample": { "type": "string" },
+        "scenario": { "type": "string" },
+        "learnerPrompt": { "type": "string" },
+        "commonMistake": { "type": "string" },
+        "recap": { "type": "string" },
+        "codeSteps": { "type": "array", "items": { "type": "integer", "minimum": 1 } }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceKey",
+        "category",
+        "sourcePath",
+        "sourceHash"
+      ],
+      "properties": {
+        "sourceKey": {
+          "type": "string",
+          "pattern": "^[^/]+/[0-9]+/[0-9]+$"
+        },
+        "category": {
+          "type": "string"
+        },
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceHash": {
+          "type": "string",
+          "pattern": "^sha256:[a-fA-F0-9]{64}$"
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adapter",
+        "workingDirectory",
+        "network",
+        "resourceLimits",
+        "resetStrategy"
+      ],
+      "properties": {
+        "adapter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "runtime": {
+          "type": "string"
+        },
+        "workingDirectory": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requiredTools": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "network": {
+          "type": "string",
+          "enum": [
+            "disabled",
+            "fixture-only",
+            "allowlisted"
+          ]
+        },
+        "resourceLimits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "timeoutSeconds",
+            "memoryMb",
+            "outputKb"
+          ],
+          "properties": {
+            "timeoutSeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 300
+            },
+            "memoryMb": {
+              "type": "integer",
+              "minimum": 16,
+              "maximum": 4096
+            },
+            "outputKb": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1024
+            }
+          }
+        },
+        "resetStrategy": {
+          "type": "string",
+          "enum": [
+            "fresh-workspace",
+            "discard-workspace",
+            "reset-service",
+            "manual"
+          ]
+        }
+      }
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "content"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "editable": {
+          "type": "boolean"
+        }
+      }
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "instruction",
+        "required",
+        "checkIds",
+        "narratorGuide",
+        "teaching"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instruction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "narratorGuide": {
+          "type": "string",
+          "minLength": 40
+        },
+        "teaching": {
+          "$ref": "#/$defs/teaching"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "requiredConcepts": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "hints": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "checkIds": {
+          "$ref": "#/$defs/stringArray"
+        }
+      }
+    },
+    "teaching": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "learningGoal",
+        "teacherTalk",
+        "chapterConnection",
+        "conceptExplanation",
+        "realWorldExample",
+        "workedExample",
+        "guidedSteps",
+        "questions",
+        "expectedObservations",
+        "commonMistakes",
+        "recap",
+        "transferTask",
+        "waitForLearner"
+      ],
+      "properties": {
+        "learningGoal": { "type": "string", "minLength": 1 },
+        "teacherTalk": { "type": "string", "minLength": 25 },
+        "chapterConnection": { "type": "string", "minLength": 25 },
+        "conceptExplanation": { "type": "string", "minLength": 25 },
+        "realWorldExample": { "type": "string", "minLength": 25 },
+        "workedExample": { "type": "string", "minLength": 25 },
+        "guidedSteps": { "type": "array", "minItems": 3, "items": { "type": "string", "minLength": 1 } },
+        "questions": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "expectedObservations": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "commonMistakes": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "feedback": { "type": "object" },
+        "recap": { "type": "string", "minLength": 25 },
+        "transferTask": { "type": "string", "minLength": 25 },
+        "waitForLearner": { "type": "boolean" }
+      }
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "adapter",
+        "timeoutSeconds"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "command",
+            "file",
+            "output",
+            "sql",
+            "http",
+            "manual",
+            "simulation"
+          ]
+        },
+        "adapter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "command": {
+          "type": "string"
+        },
+        "workingDirectory": {
+          "type": "string"
+        },
+        "timeoutSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 300
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "learner",
+            "reviewer",
+            "hidden"
+          ]
+        },
+        "passCondition": {
+          "type": "object"
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0
+        },
+        "explanation": {
+          "type": "string"
+        }
+      }
+    },
+    "hint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "unlockAfterAttempt": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "label",
+        "required",
+        "redactSecrets"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "redactSecrets": {
+          "type": "boolean"
+        }
+      }
+    },
+    "safety": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile",
+        "networkAccess",
+        "hostAccess",
+        "requiresManualReview",
+        "prohibitedOperations",
+        "learnerWarning"
+      ],
+      "properties": {
+        "profile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "networkAccess": {
+          "type": "string",
+          "enum": [
+            "disabled",
+            "fixture-only",
+            "allowlisted",
+            "manual-review"
+          ]
+        },
+        "hostAccess": {
+          "type": "string",
+          "enum": [
+            "none",
+            "isolated"
+          ]
+        },
+        "requiresManualReview": {
+          "type": "boolean"
+        },
+        "prohibitedOperations": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "learnerWarning": {
+          "type": "string"
+        }
+      }
+    },
+    "cleanup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strategy",
+        "instructions"
+      ],
+      "properties": {
+        "strategy": {
+          "type": "string",
+          "enum": [
+            "discard-workspace",
+            "fresh-workspace",
+            "reset-service",
+            "manual"
+          ]
+        },
+        "instructions": {
+          "type": "string"
+        }
+      }
+    },
+    "completionRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requiredChecks",
+        "minimumScore",
+        "requiresEvidence",
+        "manualReview"
+      ],
+      "properties": {
+        "requiredChecks": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "minimumScore": {
+          "type": "number",
+          "minimum": 0
+        },
+        "requiresEvidence": {
+          "type": "boolean"
+        },
+        "manualReview": {
+          "type": "boolean"
+        }
+      }
+    },
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "generatorVersion",
+        "classifierVersion"
+      ],
+      "properties": {
+        "generatorVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "classifierVersion": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
